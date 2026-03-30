@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Page</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #14213d;
+      --muted: #6b7280;
+      --line: #dbe2ea;
+      --accent: #0f62fe;
+      --soft: #eef4ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, #eef3fb 0%, #f8fafc 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 1080px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 18px 50px rgba(18, 38, 63, 0.08);
+    }
+
+    .left {
+      padding: 32px;
+    }
+
+    .right {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--soft);
+      color: var(--accent);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 32px;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+
+    .sub {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .merchant {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      margin-bottom: 16px;
+      background: #fcfdff;
+    }
+
+    .merchant-name {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .merchant-tag {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .amount {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 15px;
+      color: #9aa4b2;
+      background: #fbfcfe;
+      letter-spacing: 0.02em;
+    }
+
+    .input::placeholder {
+      color: #9aa4b2;
+    }
+
+    .accept {
+      margin-top: 10px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1px dashed var(--line);
+    }
+
+    .accept-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .summary-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #edf2f7;
+      font-size: 15px;
+    }
+
+    .row:last-child {
+      border-bottom: none;
+    }
+
+    .muted { color: var(--muted); }
+
+    .total {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .note {
+      margin-top: 22px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #fff8e8;
+      color: #7a5a00;
+      font-size: 13px;
+      line-height: 1.55;
+      border: 1px solid #f5e2a8;
+    }
+
+    .btn {
+      margin-top: 22px;
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      background: #cfd8e3;
+      color: white;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 16px;
+      cursor: not-allowed;
+    }
+
+    .footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 860px) {
+      .shell {
+        grid-template-columns: 1fr;
+      }
+
+      .left, .right {
+        padding: 22px;
+      }
+
+      h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="panel left">
+      <div class="eyebrow">Demo checkout</div>
+      <h1>Secure payment details</h1>
+      <p class="sub">Please check the information on this page carefully, as any incorrect details may result in payment failure.</p>
+
+      <div class="merchant">
+        <div>
+          <div class="merchant-name">Zeons TECHNICAL Lot.</div>
+          <div class="merchant-tag">Merchant reference: ZTL-20-GBP</div>
+        </div>
+        <div class="amount">£20.00</div>
+      </div>
+
+      <div class="field full">
+        <label>Card number</label>
+        <input class="input" type="text" placeholder="1234 5678 9012 3456" />
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label>Expiry date</label>
+          <input class="input" type="text" placeholder="MM / YY" />
+        </div>
+        <div class="field">
+          <label>Security code</label>
+          <input class="input" type="text" placeholder="CVV" />
+        </div>
+      </div>
+
+      <div class="field full">
+        <label>Name on card</label>
+        <input class="input" type="text" placeholder="Cardholder name" />
+      </div>
+
+      <div class="accept">
+        <div class="accept-title">Accepted methods</div>
+        <div class="badges">
+          <span class="badge">Visa</span>
+          <span class="badge">Mastercard</span>
+          <span class="badge">UnionPay</span>
+          <span class="badge">Alipay</span>
+          <span class="badge">JCB</span>
+        </div>
+      </div>
+
+      <button class="btn" aria-disabled="true">Demo only</button>
+      <div class="footer">This payment is processed as a subscription and will be treated as a monthly recurring payment.</div>
+    </section>
+
+    <aside class="panel right">
+      <div>
+        <div class="summary-title">Order summary</div>
+        <div class="row"><span class="muted">Merchant</span><span>Zeons TECHNICAL Lot.</span></div>
+        <div class="row"><span class="muted">Description</span><span>Service charge</span></div>
+        <div class="row"><span class="muted">Subtotal</span><span>£20.00</span></div>
+        <div class="row"><span class="muted">Processing fee</span><span>£0.00</span></div>
+        <div class="row"><span class="muted">Currency</span><span>GBP</span></div>
+        <div class="total"><span>Total</span><span>£20.00</span></div>
+      </div>
+
+      <div class="note">
+        Notice: For your security, please do not share the information on this page publicly.
+      </div>
+    </aside>
+  </div>
+</body>
+</html>
